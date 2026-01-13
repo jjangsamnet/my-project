@@ -1,44 +1,190 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>우리반 홈페이지</title>
-    <!-- 구글 폰트 추가 -->
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+    <title>6학년 1반 | 우리들이 만들어가는 공간</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
-        <h1>🏫 6학년 우리반 홈페이지</h1>
-        <nav id="nav-links">
-            <a href="index.html">홈</a>
-            <a href="login.html">로그인</a>
-            <a href="signup.html">회원가입</a>
-        </nav>
-        <div id="user-info" style="margin-top: 10px; font-weight: bold; display: none;">
-            <span id="user-name"></span>님 환영합니다! 
-            <button id="logout-btn" style="margin-left:10px; cursor:pointer; padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc;">로그아웃</button>
+        <h1><i data-lucide="graduation-cap"></i> 6학년 1반 홈페이지</h1>
+        <div class="header-right">
+            <nav id="nav-links">
+                <a href="index.html">홈</a>
+                <a href="login.html">로그인</a>
+                <a href="signup.html" class="cta-signup">회원가입</a>
+            </nav>
+            <div id="user-info" style="display: none;">
+                <span class="user-avatar"><i data-lucide="user"></i></span>
+                <span id="user-name"></span>님
+                <button id="logout-btn" title="로그아웃"><i data-lucide="log-out"></i></button>
+            </div>
         </div>
     </header>
 
     <main>
-        <section class="notice-section">
-            <h2>📢 오늘의 가정통신문</h2>
-            <ul class="notice-list" id="notice-list">
-                <li>가정통신문을 불러오는 중...</li>
-            </ul>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>반가워요! 우리들의 온라인 교실입니다 🏠</h2>
+                <p>꿈을 키우고 서로를 응원하는 6학년 1반 친구들을 위한 공간입니다.</p>
+            </div>
         </section>
+
+        <!-- Feature Grid -->
+        <div class="feature-grid">
+            <section class="notice-section">
+                <h2><i data-lucide="megaphone" style="color: #f59e0b;"></i> 알림장</h2>
+                <ul class="notice-list" id="notice-list">
+                    <li>공지사항을 불러오는 중...</li>
+                </ul>
+            </section>
+
+            <section class="sub-section">
+                <div class="card timetable-card">
+                    <h3><i data-lucide="calendar"></i> 오늘의 시간표</h3>
+                    <div class="timetable-mini">
+                        <div class="slot"><b>1</b> 국어</div>
+                        <div class="slot"><b>2</b> 수학</div>
+                        <div class="slot"><b>3</b> 영어</div>
+                        <div class="slot"><b>4</b> 과학</div>
+                        <div class="slot"><b>5</b> 체육</div>
+                    </div>
+                </div>
+                <div class="card gallery-preview">
+                    <h3><i data-lucide="image"></i> 우리반 갤러리</h3>
+                    <div class="gallery-placeholder"> 최근 우리들의 활동 사진을 확인하세요! 📸 </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2025 우리반 선생님과 아이들</p>
+        <p>&copy; 2026 6학년 1반 우리반 홈페이지. Built with 💙 for students.</p>
     </footer>
+
+    <style>
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cta-signup {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        .cta-signup:hover {
+            background: var(--primary-hover);
+            opacity: 0.9;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.02)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius);
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            text-align: center;
+            border: 1px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        .sub-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .timetable-mini {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .slot {
+            background: var(--white);
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .slot b {
+            color: var(--text-muted);
+            margin-right: 0.5rem;
+        }
+
+        .gallery-placeholder {
+            background: #f1f5f9;
+            height: 120px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
     <script type="module">
         import { auth, db } from './firebase-init.js';
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Initialize Lucide icons
+        lucide.createIcons();
 
         // 로그인 상태 확인 및 UI 변경
         onAuthStateChanged(auth, (user) => {
@@ -46,31 +192,45 @@
             const userInfo = document.getElementById('user-info');
             if (user) {
                 navLinks.style.display = 'none';
-                userInfo.style.display = 'block';
+                userInfo.style.display = 'flex';
+                // Try to get name from Firestore or email
                 const isAdmin = user.email === 'admin@homepage-971ca.local';
-                document.getElementById('user-name').innerText = isAdmin ? '관리자' : user.email.split('@')[0];
+                const displayName = isAdmin ? '담임 선생님' : user.email.split('@')[0];
+                document.getElementById('user-name').innerText = displayName;
             } else {
-                navLinks.style.display = 'block';
+                navLinks.style.display = 'flex';
                 userInfo.style.display = 'none';
             }
         });
 
         // 로그아웃 기능
-        document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            if (confirm('로그아웃 하시겠습니까?')) signOut(auth);
+        });
 
         // Firestore에서 가정통신문 목록 가져오기
         async function loadNotices() {
-            const noticeList = document.getElementById('notice-list');
-            const q = query(collection(db, "notices"), orderBy("date", "desc"));
-            const querySnapshot = await getDocs(q);
-            noticeList.innerHTML = '';
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                noticeList.innerHTML += `<li><span class="date">${data.date}</span> ${data.title}</li>`;
-            });
-            if (querySnapshot.empty) noticeList.innerHTML = '<li>등록된 가정통신문이 없습니다.</li>';
+            try {
+                const noticeList = document.getElementById('notice-list');
+                const q = query(collection(db, "notices"), orderBy("date", "desc"));
+                const querySnapshot = await getDocs(q);
+                noticeList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span class="date">${data.date}</span> <span class="title">${data.title}</span>`;
+                    noticeList.appendChild(li);
+                });
+                if (querySnapshot.empty) {
+                    noticeList.innerHTML = '<li style="color:#94a3b8;">등록된 알림장이 없습니다. ✨</li>';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('notice-list').innerHTML = '<li>알림장을 불러오지 못했습니다.</li>';
+            }
         }
         loadNotices();
     </script>
 </body>
+
 </html>
